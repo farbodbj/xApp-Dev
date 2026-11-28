@@ -9,7 +9,7 @@
             "image": {
                 "registry": "docker.io",
                 "name": "farbodbij/example-xapp",
-                "tag": "0.5.3"
+                "tag": "0.5.4"
             },
             "resources": {
                 "limits": {

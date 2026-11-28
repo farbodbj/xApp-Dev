@@ -22,6 +22,9 @@
 #	Abstract:	Starts the example xApp service
 #	Date:		19 March 2020
 #
-export RMR_SEED_RT=./config/uta_rtg.rt
+config_file=/opt/ric/config/config-file.json
+[ -f "$config_file" ] || config_file=/config-file.json
 
-exec ./example_xapp -f ./config/config-file.json
+export RMR_SEED_RT="${RMR_SEED_RT:-/uta_rtg.rt}"
+
+exec ./example_xapp -f "$config_file"
