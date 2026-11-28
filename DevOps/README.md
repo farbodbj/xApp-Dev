@@ -74,7 +74,7 @@ kube-system    kube-scheduler-k8s-master            1/1     Running   0         
 Now we have to deploy Near-RT RIC. To make it reproducible and to avoid a bloated bash file to perform its deployment, I decided to use Ansible. I did 
 not find any ready Ansible playbook to deploy Near-RT RIC, so I decided to learn enough ansible to write it myself. 
 
-Having the k8s cluster running, to run the playbook you just have to run the following commands:
+Having the k8s cluster running, to get the first xApp running you have to run the following commands:
 
 ```
 # Open a terminal in project root
@@ -86,15 +86,22 @@ terraform output -raw ansible_inventory > ../ansible-near-rt-ric/inventory.yaml
 
 cd ../ansible-near-rt-ric
 
-# Create a venv with the pinned ansible version (a system-wide install may differ)
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-
 # Deploys a chartmuseum server in the cluster and puts it behind an ingress
-.venv/bin/ansible-playbook -i inventory.yaml playbooks/chartmuseum.yaml
+ansible-playbook -i inventory.yaml playbooks/chartmuseum.yaml
 
 # Pushes near-rt ric charts to the chartmuseum local repo, and applies them 
-.venv/bin/ansible-playbook -i inventory.yaml playbooks/near-rt-ric.yaml
+
+ansible-playbook -i inventory.yaml playbooks/near-rt-ric.yaml
+
+# Deploys the E2 interface simulator
+ansible-playbook -i inventory.yaml playbooks/e2sim.yaml
+
+# Deploys the minimal-golang xApp, it's in the xapp-collection directory in the root of the project
+# The xapp_name variable should be the name of the directory of our xapp located under xapp_collection, we assume similar structure to minimal-golang for config and scheme files 
+
+ansible-playbook playbooks/xapp-onboarder.yaml -e "xapp_name=minimal-golang"
+
+
 ```
 
 The ansible playbooks are written based on the [new installer](../ric-dep/new-installer/README.md) provided by the official RIC repository,
@@ -105,7 +112,9 @@ What each playbook does:
 
 * **near-rt-ric.yaml**: It makes the VMs ready, and deploys the components of near-rt ric such as appmgr, e2term, submgr etc. along with their services and configurations. 
 
-* **e2sim.yaml (to be written)**: It builds and deploys the E2 interface simulator. It's necessary because it allowes our xApps to recieve some data from RAN side and start functioning based on that. 
+* **e2sim.yaml**: It builds and deploys the E2 interface simulator. It's necessary because it allowes our xApps to recieve some KPI data from RAN side and start functioning based on that. 
+
+* **xapp-onboarder.yaml**: Defines and runs a k8s job that onboards a given xapp in [xapp-collection](../xapp-collection/) directory, after running this playbook you should see your xapp running as a pod in the `ricxapp` namespace. 
 
 ## Resources 
 - [O-RAN Near-Real Time RIC Installation Guide](https://openaicellular.github.io/oaic/oran_installation.html)

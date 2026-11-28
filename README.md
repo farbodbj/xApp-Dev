@@ -36,6 +36,7 @@ I have aimed to setup the whole infrastructure for xApp developement as code (Ia
 ### Phase 2: Adding The First xApp
 To demonstrate, I use the example xApp from the [XAPP-FRANE](https://github.com/o-ran-sc/ric-plt-xapp-frame/tree/master) repo. I have defined a K8s job that deploys an xApp using the `dms_cli` tool by calling helm from within a pod. 
 
+* **Deploying the xApp**: Using the [xapp-onboarder](./DevOps/ansible-near-rt-ric/playbooks/xapp-onboarder.yaml) ansible playbook you can deploy a given xapp located under [xapp-collection](./xapp-collection/) to your cluster. 
 
 ## References
 
