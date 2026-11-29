@@ -8,3 +8,7 @@
 [submodule "e2-interface"]
 	path = e2-interface
 	url = https://gerrit.o-ran-sc.org/r/sim/e2-interface
+	
+[submodule "xapp-collection/hw-go"]
+	path = xapp-collection/hw-go
+	url = https://gerrit.o-ran-sc.org/r/ric-app/hw-go
