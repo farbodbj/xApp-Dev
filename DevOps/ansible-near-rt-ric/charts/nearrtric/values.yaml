@@ -9,6 +9,15 @@
 # scope, so a single-nested override never reaches the templates.
 ################################################################################
 
+nearrtric:
+  installA1Mediator: true
+  installAlarmManager: true
+  installJaegerAdapter: true
+  installO1Mediator: true
+  installVespamgr: true
+  installXappOnboarder: false
+  installInfluxDB: true
+
 #-------------------------------------------------------------------------
 # Global common setting
 #-------------------------------------------------------------------------
@@ -172,3 +181,10 @@ influxdb:
     registry: "influxdb"
     name: influxdb
     tag: "2.2.0-alpine"
+
+# influxdb2 subchart (enabled by nearrtric.installInfluxDB). Persistence is off
+# for now: the cluster only has the `local-storage` class, which is a
+# no-provisioner class, so the PVC stays Pending without a matching PV.
+influxdb2:
+  persistence:
+    enabled: false
