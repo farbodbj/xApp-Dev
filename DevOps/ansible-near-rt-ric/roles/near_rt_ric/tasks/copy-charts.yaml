@@ -1,6 +1,8 @@
 ---
 # I have submoduled the ORAN Alliance's ric-dep project from Gerrit https://gerrit.o-ran-sc.org/r/ric-plt/ric-dep
 
+# There's a bug in new-installed which causes the a1-mediator to crash because of wrong healthcheck endpoints used. related issue in Jira: https://lf-o-ran-sc.atlassian.net/browse/RIC-1080
+
 - name: Copy Helm Charts from ORAN Aliance ric-dep project
   become: false
   ansible.posix.synchronize:

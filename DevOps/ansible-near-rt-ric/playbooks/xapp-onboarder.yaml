@@ -1,7 +1,5 @@
 - name: Onboard an xApp
   hosts: k8s-master
-  vars:
-    xapp_name: minimal-golang
   tasks:
     - ansible.builtin.import_role:
         name: node_python
